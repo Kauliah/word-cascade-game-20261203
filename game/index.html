@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Cascade — letters rain, words save you</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">WORD <span>CASCADE</span></div>
+    <div class="stat"><label>SCORE</label><b id="score">0</b></div>
+    <div class="stat"><label>LEVEL</label><b id="level">1</b></div>
+    <div class="stat"><label>STREAK</label><b id="streak">×1</b></div>
+    <div class="stat"><label>BEST WORD</label><b id="bestword">—</b></div>
+    <div class="topbtns">
+      <button id="btn-howto" type="button" title="How to play (H)">?</button>
+      <button id="btn-sound" type="button" title="Sound on/off (M)">♪</button>
+      <button id="btn-pause" type="button" title="Pause (P)">II</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <div id="rain-note">☂ letters rain in — spell words before the tray fills!</div>
+      <div id="board" role="grid" aria-label="Letter tray, 7 columns by 8 rows"></div>
+      <div id="target-bar"><div id="target-fill"></div><span id="target-text">Level 2 in 5 words · 0 / 400 pts</span></div>
+    </section>
+
+    <aside id="side">
+      <div id="word-box">
+        <label>YOUR WORD</label>
+        <div id="current-word"><span class="placeholder">pick letters…</span></div>
+        <div id="word-hint">min 3 letters · neighbours only</div>
+      </div>
+      <button id="btn-spell" type="button">SPELL IT ⏎</button>
+      <button id="btn-clear" type="button">CLEAR ✕</button>
+      <div id="feedback" aria-live="polite">Spell a word to start the cascade.</div>
+      <div id="found-box">
+        <label>WORDS FOUND <span id="found-count">0</span></label>
+        <ul id="found-list"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Title screen: the twist, the rules and the controls, all on one panel. -->
+  <div id="screen-title" class="overlay">
+    <div class="panel title-panel">
+      <h1>WORD <span>CASCADE</span></h1>
+      <p class="tagline">Letters rain from the sky. Spell words before the tray fills up.</p>
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ul>
+          <li><b>The twist:</b> letters never stop falling — a new one drops into a random column every few seconds, faster as you level up. You are racing the rain.</li>
+          <li><b>Spell:</b> chain 3+ neighbouring tiles (any direction, incl. diagonals) to make a real English word, then press <b>Enter</b> or <b>SPELL IT</b>. The word pops, tiles above cascade down, and new rain fills the gaps.</li>
+          <li><b>Score:</b> rare letters are worth more (Q/Z = 10, J/X = 8). Longer words pay a length bonus. Chain valid words within 10 s for a streak multiplier up to ×3. <b class="gold">Golden letters</b> pay triple.</li>
+          <li><b>Level up:</b> every 5 words the rain falls faster. Fill any column to the top row and the game is over.</li>
+          <li><b>Wrong word?</b> The tray shakes, and a penalty letter drops at once. Choose carefully.</li>
+        </ul>
+        <h2>CONTROLS</h2>
+        <p class="controls"><b>Mouse:</b> click or drag across tiles to chain them · <b>Keyboard:</b> arrow keys move the cursor, <b>Space</b> picks a tile, <b>Enter</b> spells, <b>Backspace</b> drops the last letter, <b>P</b> pause, <b>M</b> mute, <b>H</b> help.</p>
+      </div>
+      <button id="btn-start" type="button" class="big-btn">▶ &nbsp;START PLAYING</button>
+      <p class="foot">No timer to beat — the rain is the timer. 2,000+ words in the dictionary.</p>
+    </div>
+  </div>
+
+  <!-- Pause overlay -->
+  <div id="screen-paused" class="overlay hidden">
+    <div class="panel small-panel">
+      <h1>PAUSED</h1>
+      <p>The rain is holding its breath.</p>
+      <button id="btn-resume" type="button" class="big-btn">▶ &nbsp;RESUME</button>
+    </div>
+  </div>
+
+  <!-- Game-over screen -->
+  <div id="screen-over" class="overlay hidden">
+    <div class="panel small-panel">
+      <h1>GAME OVER</h1>
+      <p class="over-sub">The tray filled up — the rain wins this round.</p>
+      <dl id="over-stats">
+        <div><dt>Final score</dt><dd id="over-score">0</dd></div>
+        <div><dt>Words found</dt><dd id="over-words">0</dd></div>
+        <div><dt>Longest word</dt><dd id="over-longest">—</dd></div>
+        <div><dt>Best word</dt><dd id="over-best">—</dd></div>
+        <div><dt>Accuracy</dt><dd id="over-accuracy">—</dd></div>
+        <div><dt>Level reached</dt><dd id="over-level">1</dd></div>
+      </dl>
+      <button id="btn-again" type="button" class="big-btn">↻ &nbsp;PLAY AGAIN</button>
+    </div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
